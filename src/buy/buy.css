@@ -1,10 +1,11 @@
 .main-buy-div {
   background-color: rgb(74, 76, 76);
   width: 80vw;
-  height: 100vh;
+  height: auto;
   margin: auto;
   display: flex;
   box-sizing: border-box;
+  min-height: 100vh;
 }
 
 .pay-div {
@@ -102,4 +103,32 @@
     color: rgb(164, 162, 162);
   font-size: 1.2vw;
 
+}
+.pay-info{
+  font-size: 1.5vw;
+
+}
+.pay-info-div{
+  display: flex;
+  gap: 10px;
+    justify-content: space-between;
+}
+.pay-button{
+background-color: green;
+outline: none;
+border: 0.1vw rgb(19, 95, 0) solid;
+width: 20vw;
+border-radius: 3vw;
+transition: 0.2s;
+align-items: center;
+margin-top: 1vw;
+}
+.pay-button:hover{
+  background-color: rgb(33, 111, 33);
+  box-shadow: 0vw 1vw 2vw rgb(56, 55, 55);
+
+}
+.div-pay-button{
+  border-top: 0.1vw black solid;
+ 
 }
