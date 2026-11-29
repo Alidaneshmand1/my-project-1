@@ -9,14 +9,17 @@ import './products/car.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import './signin/Sign in.css'
 import './buy/buy.css'
+import { QueryClientProvider , QueryClient } from '@tanstack/react-query'
+
+const Queryclient = new QueryClient()
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+<QueryClientProvider client={Queryclient}>
+    <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
+</QueryClientProvider>
 )
 
 
-//cd "C:\Users\ssd\Desktop\project\my project\1\server"//
+
 //node server.js//
-//cd "C:\Users\ssd\Desktop\project\my project\1"//
-//npm run dev//
