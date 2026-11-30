@@ -63,7 +63,7 @@ function Buy() {
           {" "}
           <p>{resultPrice}</p>
                 <div className="div-pay-button">
-        <button className="pay-button">pay</button>
+        <button disabled={resultPrice === 0} className="pay-button">pay</button>
         </div>
       </div>
 

@@ -128,6 +128,9 @@ margin-top: 1vw;
   box-shadow: 0vw 1vw 2vw rgb(56, 55, 55);
 
 }
+.pay-button:disabled{
+  background-color: rgb(93, 115, 93);
+}
 .div-pay-button{
   border-top: 0.1vw black solid;
  
