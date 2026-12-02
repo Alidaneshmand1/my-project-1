@@ -155,12 +155,14 @@
   color: rgb(159, 158, 158);
 }
 .stores-card-div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: 1vw;
-  width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 1vw;
+    width: 100%;
+    gap: 1vw;
 }
 .stores-card {
   flex-wrap: nowrap;
@@ -237,33 +239,10 @@
   font-size: 130%;
 
 }
-/* .store-item {
-  border: 0.02vw rgb(0, 0, 0) solid;
- border-left: none;
-
-  border-radius: 1vw;
-  padding: 0;
-  margin: 0;
-} */
-/* 
-@media (max-width: 768px) {
-  .header-main {
+.store-item {
+    display: flex;
     flex-direction: column;
-  }
-  .body-content-div {
-    flex-direction: column;
-  }
-  .body-div-center,.body-div-left,.body-div-right {
-    border-left: none;
-    border-right: none;
-    border-top: 0.2px rgba(160, 124, 3, 0.664) solid;
-  }
-
-  .search-bar {
+    align-items: center;
+    justify-content: center;
     width: 100%;
-  }
-  .product-slider{
-
 }
-
-} */

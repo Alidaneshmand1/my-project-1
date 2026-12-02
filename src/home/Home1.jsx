@@ -2,14 +2,50 @@ import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import { faUser } from "@fortawesome/free-solid-svg-icons";
-import { BrowserRouter, Routes, Route, Link, Router } from "react-router-dom";
-
-
+import { BrowserRouter, Routes, Route, Link, Router, data } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { getDataCategories } from "../api/api";
+import { getDataStores } from "../api/api";
+import { getDataLearning } from "../api/api";
 
 
 const Home = () => {
+const {
+  data:dataCategories,
+  isPending:isPendingCategories,
+  isError:isErrorCategories,
+} = useQuery({
+  queryKey:["categories"],
+  queryFn:getDataCategories
+})
+const {
+  data:dataStores,
+  isPending:isPendingStores,
+  isError:isErrorStores,
+} = useQuery({
+  queryKey:["stores"],
+  queryFn:getDataStores,
+})
+const {
+  data:dataLearning,
+  isPending:isPendingLearning,
+  isError:isErrorLearning,
+} = useQuery({
+  queryKey:["learning"],
+  queryFn:getDataLearning
+})
+console.log("Categories:", dataCategories);
+console.log("Stores:", dataStores);
+console.log("Learning:", dataLearning);
 
- return(
+if (isPendingCategories || isPendingStores || isPendingLearning) {
+    return <p>Loading...</p>;
+}
+
+if (isErrorCategories || isErrorStores || isErrorLearning) {
+    return <p>Error loading data!</p>;
+}
+return(
     <div className="body">
        <div className="header-main">
         <div className="header-left">
@@ -29,89 +65,54 @@ const Home = () => {
         <div className="body-div-left">
           <p className="p-learning">learning</p>
           <div className="learning-items">
-            <p className="learning-item">Html</p>
-            <p className="learning-item">Css</p>
-            <p className="learning-item">Html</p>
-            <p className="learning-item">Html</p>
-            <p className="learning-item">Css</p>
-            <p className="learning-item">javascrip</p>
-            <p className="learning-item">Html</p>
-            <p className="learning-item">Css</p>
-            <p className="learning-item">javascripas</p>
+  {dataLearning.map((learningItem) => {
+    return <p className="learning-item">{learningItem.name}</p>
+  })}
           </div>
         </div>
         <div className="body-div-center">
           <p className="pruduct-p">Products</p>
           <br />
 
-          <div className="product-slider">
-            <div className="product-card-div">
-             <Link to="/Car"><img className="product-card" src="src/picture/products/3.jpg" /></Link>
-            </div>
-          </div>
-          <Link to="/Car" className="all-link"><p className="products-card-p">Car</p></Link>
-          <br />
+    
+{dataCategories.map((categories) => {
+  return (
+    <div key={categories.id}>
+      <div className="product-slider">
+        <Link to={`/Car?category=${categories.id}`}>
+          <img
+            className="product-card"
+            src={categories.image}
+            alt={categories.name}
+          />
+        </Link>
+      </div>
 
-          <div className="product-slider">
-            <div >
-              <img className="product-card" src="src/picture/products/2.jpg" />
-            </div>
-          </div>
-          <p className="products-card-p">Electronic</p>
-          <br />
-
-          <div className="product-slider">
-            <div>
-              <img className="product-card" src="src/picture/products/1.jpg" />
-            </div>
-          </div>
-          <p className="products-card-p">Food</p>
+      <Link
+        to={`/Car?category=${categories.id}`}
+        className="all-link"
+      >
+        <p className="products-card-p">{categories.name}</p>
+      </Link>
+    </div>
+  );
+})}
         </div>
-        <div className="body-div-right">
+
+        <div className="body-div-right">          
           <p className="stores-p">Stores</p>
           <div className="stores-card-div">
-            <div className="store-item">
-              <img className="stores-card" src="src/picture/stores/1.jpg" />
-              <p className="store-card-text">Shiraz</p>
+  {dataStores.map((store) => {
+    return (
+        <div className="store-item">
+              <img className="stores-card" src={store.image} />
+              <p className="store-card-text">{store.name}</p>
             </div>
+    )
+  })}
 
-            <div className="store-item">
-              <img className="stores-card" src="src/picture/stores/2.jpg" />
-              <p className="store-card-text">Tehran</p>
-            </div>
-          </div>
-          <div className="stores-card-div">
-            <div className="store-item">
-              <img className="stores-card" src="src/picture/stores/3.jpg" />
-              <p className="store-card-text">Isfahan</p>
-            </div>
-
-            <div className="store-item">
-              <img className="stores-card" src="src/picture/1.png" />
-              <p className="store-card-text">Store</p>
-            </div>
-          </div>
-          <div className="stores-card-div">
-            <div className="store-item">
-              <img className="stores-card" src="src/picture/1.png" />
-              <p className="store-card-text">Store</p>
-            </div>
-
-            <div className="store-item">
-              <img className="stores-card" src="src/picture/1.png" />
-              <p className="store-card-text">Store</p>
-            </div>
-          </div>{" "}
-          <div className="stores-card-div">
-            <div className="store-item">
-              <img className="stores-card" src="src/picture/1.png" />
-              <p className="store-card-text">Store</p>
-            </div>
-
-            <div className="store-item">
-              <img className="stores-card" src="src/picture/1.png" />
-              <p className="store-card-text">Store</p>
-            </div>
+  
+          
           </div>
         </div>
       </div>
