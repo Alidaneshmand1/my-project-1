@@ -38,7 +38,7 @@ return (
         return (
           <div key={product.id} className="style-products-card">
             <img
-              src="/src/picture/products/1.jpg"
+              src={product.image}
               className="img-products-card"
               alt="..."
             />

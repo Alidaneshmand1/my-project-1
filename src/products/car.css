@@ -67,3 +67,6 @@ body {
   align-items: center;
   justify-content: end;
 }
+.link-color{
+    color: rgb(184, 183, 183);
+}

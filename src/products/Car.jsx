@@ -17,9 +17,9 @@ function Car() {
     <div>
       <div className="nav">
         <div className="left-nav">
-          <Link className="all-link" to="/login"><FontAwesomeIcon className="icons-nav" icon={faUser} /></Link>
+          <Link className="all-link link-color" to="/login"><FontAwesomeIcon className="icons-nav" icon={faUser} /></Link>
 
-          <Link to= "/buy" className="all-link">
+          <Link to= "/buy" className="all-link link-color">
             {" "}
             <FontAwesomeIcon className="icons-nav" icon={faCartShopping} />
           </Link>

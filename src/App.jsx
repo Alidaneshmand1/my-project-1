@@ -11,6 +11,7 @@ import Car from "./products/Car";
 import Buy from "./buy/Buy";
 import Signin from "./signin/Sign in";
 import { useState } from "react";
+import Learning from "./learning/learning-page";
 function App() {
  return(
     <CartManagement>
@@ -21,6 +22,7 @@ function App() {
           <Route path="/Car" element={<Car />} />
           <Route path="/buy" element={<Buy />} />
           <Route path="/signin" element={<Signin />} />
+          <Route path="/learning/:id" element={<Learning/>} />
         </Routes>
       </BrowserRouter>
     </CartManagement>
