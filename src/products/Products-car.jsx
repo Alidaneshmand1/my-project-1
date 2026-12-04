@@ -5,9 +5,9 @@ import { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CartContext } from "../Cart management/Cart-management";
 import axios from "axios";
-async function getData (){
- const response = await axios("http://localhost:3000/products")
- return response.data.products
+async function getData() {
+  const response = await axios("http://localhost:3000/products");
+  return response.data;
 }
 function ProductsCar(props) {
 const { data, isPending, isError } = useQuery({

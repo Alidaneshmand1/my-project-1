@@ -105,7 +105,7 @@ const Home = () => {
             <div className="store-map-div">
               {dataStores.map((store) => {
                 return (
-                  <div className="store-item">
+                  <div key={store.id} className="store-item">
                     <img className="stores-card" src={store.image} />
                     <p className="store-card-text">{store.name}</p>
                   </div>
@@ -118,7 +118,7 @@ const Home = () => {
           <p className="p-learning">learning</p>
           <div className="learning-items">
             {dataLearning.map((learningItem) => {
-              return (<Link className="all-link" to={`/learning/${learningItem.id}`}><p className="learning-item">{learningItem.name}</p></Link>)
+              return (<Link key={learningItem.id} className="all-link" to={`/learning/${learningItem.id}`}><p className="learning-item">{learningItem.name}</p></Link>)
             })}
           </div>
         </div>
