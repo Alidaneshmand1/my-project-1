@@ -1,11 +1,12 @@
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import { useContext } from "react";
-import { CartContext } from "../Cart management/Cart-management";
+import cartStore from "../store/cart-store";
 
 function CartItem({ product }) {
-  const { cart, removeCart, increaseAmount, decreaseAmount } =
-    useContext(CartContext);
+  const removeCart = cartStore((state) => state.removeCart);
+  const increaseAmount = cartStore((state) => state.increaseAmount);
+  const decreaseAmount = cartStore((state) => state.decreaseAmount);
 
   return (
     <div className="item-cart">
@@ -16,20 +17,25 @@ function CartItem({ product }) {
       />
 
       <div className="add-div">
-        <p className="p-add select" onClick={() => decreaseAmount(product.id)}>
+        <p
+          className="p-add select"
+          onClick={() => decreaseAmount(product.id)}
+        >
           -
         </p>
 
         <p className="p-add red">{product.amount}</p>
 
-        <p className="p-add select" onClick={() => increaseAmount(product.id)}>
+        <p
+          className="p-add select"
+          onClick={() => increaseAmount(product.id)}
+        >
           +
         </p>
       </div>
 
       <div className="name-price-cart">
         <p className="name-cart">{product.name}</p>
-
         <p className="price-cart">{product.price}</p>
 
         <p className="last-price">
@@ -37,33 +43,46 @@ function CartItem({ product }) {
         </p>
       </div>
 
-      <img className="img-cart" src="/src/picture/products/1.jpg" alt="" />
+      <img
+        className="img-cart"
+        src={product.image}
+        alt={product.name}
+      />
     </div>
   );
 }
 
 function Buy() {
-  const { cart } = useContext(CartContext);
+  const cart = cartStore((state) => state.cart);
+
   const resultPrice = cart.reduce((result, product) => {
     return result + product.price * product.amount;
   }, 0);
+
   return (
     <div className="main-buy-div">
       <div className="pay-div">
         <p className="Your-cart">pay</p>
+
         {cart.map((product) => (
           <div className="pay-info-div" key={product.id}>
             <p className="pay-info">{product.name}</p>
             <p className="pay-info">{product.amount}</p>
-            <p className="pay-info">{product.price * product.amount}</p>
+            <p className="pay-info">
+              {product.price * product.amount}
+            </p>
           </div>
         ))}
 
+        <p>{resultPrice}</p>
 
-          {" "}
-          <p>{resultPrice}</p>
-                <div className="div-pay-button">
-        <button disabled={resultPrice === 0} className="pay-button">pay</button>
+        <div className="div-pay-button">
+          <button
+            disabled={resultPrice === 0}
+            className="pay-button"
+          >
+            pay
+          </button>
         </div>
       </div>
 

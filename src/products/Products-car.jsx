@@ -5,6 +5,7 @@ import { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CartContext } from "../Cart management/Cart-management";
 import axios from "axios";
+import cartStore from "../store/cart-store";
 async function getData() {
   const response = await axios("http://localhost:3000/products");
   return response.data;
@@ -15,8 +16,10 @@ const { data, isPending, isError } = useQuery({
   queryFn: getData,
 });
 
-  const { addToCart } = useContext(CartContext);
+const addToCart = cartStore((state) => state.addToCart);
+const cart = cartStore((state) => state.cart);
 
+console.log(cart);
   if(isPending) return <div>loading</div>
 if (isError) {
   return <div>error</div>
