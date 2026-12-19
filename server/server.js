@@ -125,35 +125,6 @@ app.get("/stores/:id", (req, res) => {
 // PRODUCTS
 // ==============================
 
-app.get("/products", (req, res) => {
-  try {
-    const products = db.prepare(
-      "SELECT * FROM products"
-    ).all();
-
-    res.json(products);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-app.get("/products/:id", (req, res) => {
-  try {
-    const product = db.prepare(
-      "SELECT * FROM products WHERE id = ?"
-    ).get(req.params.id);
-
-    if (!product) {
-      return res.status(404).json({
-        message: "Product not found"
-      });
-    }
-
-    res.json(product);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
 
 // ==============================
 // LEARNING
@@ -240,14 +211,18 @@ app.get("/reviews", (req, res) => {
 // ==============================
 // BANNERS
 // ==============================
-
-app.get("/banners", (req, res) => {
+app.get("/products", (req, res) => {
   try {
-    const banners = db.prepare(
-      "SELECT * FROM banners"
-    ).all();
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 20));
 
-    res.json(banners);
+    const offset = (page - 1) * limit;
+
+    const products = db.prepare(
+      "SELECT * FROM products ORDER BY id ASC LIMIT ? OFFSET ?"
+    ).all(limit, offset);
+
+    res.json(products);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

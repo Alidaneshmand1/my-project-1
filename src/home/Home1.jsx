@@ -1,45 +1,37 @@
-import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
-import { faUser } from "@fortawesome/free-solid-svg-icons";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Link,
-  Router,
-  data,
-} from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { getDataCategories } from "../api/api";
-import { getDataStores } from "../api/api";
-import { getDataLearning } from "../api/api";
+import { useQueryClient } from "@tanstack/react-query";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCartShopping, faUser } from "@fortawesome/free-solid-svg-icons";
 
+import { Link } from "react-router-dom";
+
+import {
+  categoriesOption,
+  storesOption,
+  learningOption,
+  productsOption,
+} from "../query/option/option";
 const Home = () => {
+  const queryClient = useQueryClient();
+  const prefetchproducts = () => {
+    queryClient.prefetchQuery(productsOption());
+  };
   const {
     data: dataCategories,
     isPending: isPendingCategories,
     isError: isErrorCategories,
-  } = useQuery({
-    queryKey: ["categories"],
-    queryFn: getDataCategories,
-  });
+  } = useQuery(categoriesOption());
   const {
     data: dataStores,
     isPending: isPendingStores,
     isError: isErrorStores,
-  } = useQuery({
-    queryKey: ["stores"],
-    queryFn: getDataStores,
-  });
+  } = useQuery(storesOption());
   const {
     data: dataLearning,
     isPending: isPendingLearning,
     isError: isErrorLearning,
-  } = useQuery({
-    queryKey: ["learning"],
-    queryFn: getDataLearning,
-  });
+  } = useQuery(learningOption());
+
   console.log("Categories:", dataCategories);
   console.log("Stores:", dataStores);
   console.log("Learning:", dataLearning);
@@ -64,9 +56,9 @@ const Home = () => {
           <input className="search-bar" placeholder="Serach..." type="text" />
         </div>
         <div className="header-right">
-        <Link to='/buy'>
-          <FontAwesomeIcon className="icons" icon={faCartShopping} />
-        </Link>
+          <Link to="/buy">
+            <FontAwesomeIcon className="icons" icon={faCartShopping} />
+          </Link>
         </div>
       </div>
       <div className="body-content-div">
@@ -79,7 +71,11 @@ const Home = () => {
               return (
                 <div key={categories.id}>
                   <div className="product-slider">
-                    <Link to={`/Car?category=${categories.id}`}>
+                    <Link
+                      to={`/Car?category=${categories.id}`}
+                      onMouseEnter={prefetchproducts}
+                      onFocus={prefetchproducts}
+                    >
                       <img
                         className="product-card"
                         src={categories.image}
@@ -89,6 +85,8 @@ const Home = () => {
                   </div>
 
                   <Link
+                    onMouseEnter={prefetchproducts}
+                    onFocus={prefetchproducts}
                     to={`/Car?category=${categories.id}`}
                     className="all-link"
                   >
@@ -99,7 +97,7 @@ const Home = () => {
             })}
           </div>
         </div>
-                <div className="body-div-stores">
+        <div className="body-div-stores">
           <p className="stores-p">Stores</p>
           <div className="stores-card-div">
             <div className="store-map-div">
@@ -118,11 +116,18 @@ const Home = () => {
           <p className="p-learning">learning</p>
           <div className="learning-items">
             {dataLearning.map((learningItem) => {
-              return (<Link key={learningItem.id} className="all-link" to={`/learning/${learningItem.id}`}><p className="learning-item">{learningItem.name}</p></Link>)
+              return (
+                <Link
+                  key={learningItem.id}
+                  className="all-link"
+                  to={`/learning/${learningItem.id}`}
+                >
+                  <p className="learning-item">{learningItem.name}</p>
+                </Link>
+              );
             })}
           </div>
         </div>
-
       </div>
       <div className="down-page">
         <p>About</p>

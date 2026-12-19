@@ -16,7 +16,10 @@ export async function getDataLearning() {
     return response.data;
 }
 
-export async function getDataProducts() {
-    const response = await axios("http://localhost:3000/products");
+export async function getDataProducts(pageParam = 1) {
+    const response = await axios(
+        `http://localhost:3000/products?page=${pageParam}&limit=5`
+    );
+
     return response.data;
 }

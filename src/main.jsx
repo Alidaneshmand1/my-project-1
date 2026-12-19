@@ -11,9 +11,9 @@ import './signin/Sign in.css'
 import './buy/buy.css'
 import { QueryClientProvider , QueryClient } from '@tanstack/react-query'
 
-const Queryclient = new QueryClient()
+const queryClient = new QueryClient()
 createRoot(document.getElementById('root')).render(
-<QueryClientProvider client={Queryclient}>
+<QueryClientProvider client={queryClient}>
     <StrictMode>
     <App />
   </StrictMode>
