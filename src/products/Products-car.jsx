@@ -51,7 +51,8 @@ if (isError) {
 }
   
   const products = data.pages.flat();
-  
+  console.log("Pages:", data.pages.length);
+console.log("Products:", products.length);
 const filteredProducts = products.filter((product) => {
   return product.name
     .toLowerCase()
@@ -79,6 +80,8 @@ return (
           </div>
         );
       })}
+      {isFetchingNextPage && <p>Loading more products...</p>}
+    
 <div ref={observerTarget}></div>
     </div>
   );

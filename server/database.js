@@ -64,6 +64,17 @@ createTable("users", `
   city TEXT,
   created_at TEXT
 `);
+const userColumns = db.prepare(
+  "PRAGMA table_info(users)"
+).all();
+
+const hasPassword = userColumns.some(
+  (column) => column.name === "password"
+);
+
+if (!hasPassword) {
+  db.exec("ALTER TABLE users ADD COLUMN password TEXT");
+}
 
 createTable("orders", `
   id INTEGER PRIMARY KEY AUTOINCREMENT,

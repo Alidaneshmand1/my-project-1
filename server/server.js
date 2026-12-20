@@ -2,7 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 const db = require("./database");
-
+const bcrypt = require("bcryptjs");
 const app = express();
 const PORT = 3000;
 
@@ -175,7 +175,55 @@ app.get("/users", (req, res) => {
     res.status(500).json({ message: error.message });
   }
 });
+app.post("/users/register", async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
 
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "Please fill all fields"
+      });
+    }
+
+    if (password.length < 8) {
+      return res.status(400).json({
+        message: "Password must be at least 8 characters"
+      });
+    }
+
+    const existingUser = db.prepare(
+      "SELECT id FROM users WHERE email = ?"
+    ).get(email);
+
+    if (existingUser) {
+      return res.status(409).json({
+        message: "Email already exists"
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const result = db.prepare(`
+      INSERT INTO users (name, email, password, created_at)
+      VALUES (?, ?, ?, ?)
+    `).run(
+      name,
+      email,
+      hashedPassword,
+      new Date().toISOString()
+    );
+
+    res.status(201).json({
+      message: "Registration successful",
+      userId: result.lastInsertRowid
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message
+    });
+  }
+});
 // ==============================
 // ORDERS
 // ==============================

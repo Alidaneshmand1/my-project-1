@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
 import { BrowserRouter, Routes, Route, Link, Router } from "react-router-dom";
 function Signin() {
   const [Name, setName] = useState("");
@@ -6,19 +8,48 @@ function Signin() {
   const [Password, setPassword] = useState("");
   const [ConfirmPassword, setConfirmPassword] = useState("");
   const [error, seterror] = useState("");
-  function handlebutton() {
-    if (
-      Name === "" ||
-      Email === "" ||
-      Password === "" ||
-      ConfirmPassword === ""
-    ) {
-      alert("Please fill all fields.");
-    }
-    if (!(Password === ConfirmPassword)) {
-      alert("Password does not match ConfirmPassword.");
-    }
+ const registerMutation = useMutation({
+  mutationFn: async (userData) => {
+    const response = await axios.post(
+      "http://localhost:3000/users/register",
+      userData
+    );
+
+    return response.data;
+  },
+
+  onSuccess: (data) => {
+    seterror(data.message);
+  },
+
+  onError: (error) => {
+    seterror(error.response?.data?.message || "Registration failed");
+  },
+});
+function handlebutton() {
+  if (
+    Name === "" ||
+    Email === "" ||
+    Password === "" ||
+    ConfirmPassword === ""
+  ) {
+    seterror("Please fill all fields");
+    return;
   }
+
+  if (Password !== ConfirmPassword) {
+    seterror("Passwords do not match");
+    return;
+  }
+
+  seterror("");
+
+  registerMutation.mutate({
+    name: Name,
+    email: Email,
+    password: Password,
+  });
+}
 
   return (
     <div className="div-login">
@@ -45,6 +76,7 @@ function Signin() {
         <div>
           <p className="textsignin">Password</p>
           <input
+          type="password"
             className="input"
             value={Password}
             onChange={(e) => setPassword(e.target.value)}
@@ -53,6 +85,7 @@ function Signin() {
         <div>
           <p className="textsignin">confirm Password</p>
           <input
+          type="password"
             value={ConfirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             className="input"
@@ -62,6 +95,7 @@ function Signin() {
       <button className="button-login" onClick={handlebutton}>
         Sign in
       </button>
+      <p className="error-text">{error}</p>
       <div className="links-div">
         <Link className="all-link" to="/login">
           {" "}
